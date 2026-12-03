@@ -106,6 +106,7 @@ export function AdminProvider({ children }) {
   };
 
   useEffect(() => {
+    console.log("[AdminProvider] useEffect chạy hàm fetchLocations() : goi API lấy locations list !");
     if (currentLoggedInUser?.role !== 'ADMIN') return;
     fetchLocations().catch((error) => console.error("Lỗi tải điểm đến:", error));
     fetchAttractions();

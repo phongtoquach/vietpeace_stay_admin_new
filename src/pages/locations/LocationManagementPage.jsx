@@ -27,7 +27,7 @@ const normalizeText = (str) => {
 };
 
 export default function LocationManagementPage() {
-  const { locations, accommodations, addLocation, updateLocation, deleteLocation } = useAdmin();
+  const { locations, addLocation, updateLocation, deleteLocation } = useAdmin();
 
   // Filters
   const [searchTerm, setSearchTerm] = useState('');
@@ -40,15 +40,6 @@ export default function LocationManagementPage() {
 
   // Delete Dialog State
   const [deleteTargetLocation, setDeleteTargetLocation] = useState(null);
-
-  // Calculate accommodation count per location
-  const accCountMap = useMemo(() => {
-    const map = {};
-    accommodations.forEach((acc) => {
-      map[acc.location_id] = (map[acc.location_id] || 0) + 1;
-    });
-    return map;
-  }, [accommodations]);
 
   const handleOpenCreateRoot = () => {
     setEditingLocation(null);
@@ -191,7 +182,7 @@ export default function LocationManagementPage() {
                 <th>ID</th>
                 <th>Tên điểm đến</th>
                 <th>Tỉnh / Thành phố</th>
-                <th style={{ textAlign: 'center' }}>Cơ sở lưu trú</th>
+                <th style={{ textAlign: 'center' }}>Cơ sở lưu trú trực thuộc</th>
                 <th>Trạng thái</th>
                 <th style={{ textAlign: 'center' }}>Thao tác</th>
               </tr>
@@ -206,7 +197,6 @@ export default function LocationManagementPage() {
               ) : (
                 locationsForTable.map((loc) => {
                   const parent = locations.find((l) => l.id === loc.parent_location_id);
-                  const count = accCountMap[loc.id] || 0;
                   return (
                     <tr
                       key={loc.id}
@@ -230,7 +220,7 @@ export default function LocationManagementPage() {
                       </td>
                       <td style={{ textAlign: 'center' }}>
                         <span className="tabular-nums" style={{ fontWeight: 600 }}>
-                          {count}
+                          {loc.accommodation_count}
                         </span>
                       </td>
                       <td>
